@@ -26,7 +26,11 @@
 			"vendor/bin/wp i18n make-mo ./build/orbis-credit-cases/languages/",
 			"vendor/bin/wp dist-archive ./build/orbis-credit-cases/ --plugin-dirname=orbis-credit-cases --force"
 		],
-		"dist-archive": "wp dist-archive . --plugin-dirname=orbis-credit-cases",
+		"deploy": [
+			"Composer\\Config::disableProcessTimeout",
+			"DEPLOYER_IMPORT=${DEPLOYER_IMPORT:-$HOME/deployer.php} vendor/bin/dep deploy"
+		],
+		"dist-archive":"wp dist-archive . --plugin-dirname=orbis-credit-cases",
 		"make-pot": [
 			"@build",
 			"rsync --recursive --delete --verbose ./build/orbis-credit-cases/languages/ ./languages/",
