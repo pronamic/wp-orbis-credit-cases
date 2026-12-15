@@ -8,20 +8,20 @@ global $wpdb;
 $credit_case_id = get_query_var( 'orbis_credit_case_id' );
 
 $query = $wpdb->prepare(
-	"
+	<<<SQL
 	SELECT
 		credit_case.id AS credit_case_id,
 		credit_case.created_at AS credit_case_created_at,
-		company.name AS company_name,
-		company.post_id AS company_post_id,
+		customer.name AS customer_name,
+		customer.post_id AS customer_post_id,
 		contact_post.post_title AS contact_name,
 		contact_post.ID AS contact_post_id,
 		SUM( credit_case_invoice.invoice_amount ) AS credit_case_amount
 	FROM
 		orbis_credit_cases AS credit_case
-			INNER JOIN
-		orbis_companies AS company
-				ON credit_case.company_id = company.id
+			LEFT JOIN
+		{$wpdb->prefix}orbis_contacts AS customer
+				ON credit_case.customer_id = customer.id
 			LEFT JOIN
 		$wpdb->posts AS contact_post
 				ON credit_case.contact_post_id = contact_post.ID
@@ -35,7 +35,7 @@ $query = $wpdb->prepare(
 	LIMIT
 		1
 	;
-	",
+	SQL,
 	$credit_case_id
 );
 
@@ -44,7 +44,7 @@ $item = $wpdb->get_row( $query );
 $credit_case = $item;
 
 $query = $wpdb->prepare(
-	"
+	<<<'SQL'
 	SELECT
 		*
 	FROM
@@ -54,7 +54,7 @@ $query = $wpdb->prepare(
 	ORDER BY
 		credit_case_invoice.invoice_due_date
 	;
-	",
+	SQL,
 	$credit_case_id
 );
 
@@ -315,9 +315,9 @@ get_header();
 			</td>
 		</tr>
 		<tr>
-			<th scope="row"><?php \esc_html_e( 'Company', 'orbis-credit-cases' ); ?></th>
+			<th scope="row"><?php \esc_html_e( 'Customer', 'orbis-credit-cases' ); ?></th>
 			<td>
-				<?php echo \esc_html( $item->company_name ); ?>
+				<?php echo \esc_html( $item->customer_name ); ?>
 			</td>
 		</tr>
 		<tr>
@@ -332,8 +332,8 @@ get_header();
 				<?php
 
 				$email_addresses = \array_merge(
-					(array) \get_post_meta( $item->company_post_id, '_orbis_contact_email', false ),
-					(array) \get_post_meta( $item->company_post_id, '_orbis_invoice_email', true ),
+					(array) \get_post_meta( $item->customer_post_id, '_orbis_contact_email', false ),
+					(array) \get_post_meta( $item->customer_post_id, '_orbis_invoice_email', true ),
 					(array) \get_post_meta( $item->contact_post_id, '_orbis_contact_email', false )
 				);
 
@@ -757,7 +757,7 @@ $total_interest = array_sum( \wp_list_pluck( $rows, 'interest' ) );
 				<th scope="row" align="left" style="text-align: left;">Referentie</th>
 				<td><?php 
 
-				$twinfield_customer_id = get_post_meta( $credit_case->company_post_id, '_twinfield_customer_id', true );
+				$twinfield_customer_id = get_post_meta( $credit_case->customer_post_id, '_twinfield_customer_id', true );
 
 				echo \esc_html( $twinfield_customer_id );
 				echo ' ';
@@ -855,7 +855,7 @@ $total_interest = array_sum( \wp_list_pluck( $rows, 'interest' ) );
 				<th scope="row" align="left" style="text-align: left;">Referentie</th>
 				<td><?php 
 
-				$twinfield_customer_id = get_post_meta( $credit_case->company_post_id, '_twinfield_customer_id', true );
+				$twinfield_customer_id = get_post_meta( $credit_case->customer_post_id, '_twinfield_customer_id', true );
 
 				echo \esc_html( $twinfield_customer_id );
 				echo ' ';

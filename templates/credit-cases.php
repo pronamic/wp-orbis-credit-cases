@@ -5,20 +5,20 @@
  */
 global $wpdb;
 
-$query = "
+$query = <<<SQL
 	SELECT
 		credit_case.id AS credit_case_id,
 		credit_case.created_at AS credit_case_created_at,
-		company.name AS company_name,
-		company.post_id AS company_post_id,
+		customer.name AS customer_name,
+		customer.post_id AS customer_post_id,
 		contact_post.post_title AS contact_name,
 		contact_post.ID AS contact_post_id,
 		SUM( credit_case_invoice.invoice_amount ) AS credit_case_amount
 	FROM
 		orbis_credit_cases AS credit_case
-			INNER JOIN
-		orbis_companies AS company
-				ON credit_case.company_id = company.id
+			LEFT JOIN
+		{$wpdb->prefix}orbis_contacts AS customer
+				ON credit_case.customer_id = customer.id
 			LEFT JOIN
 		$wpdb->posts AS contact_post
 				ON credit_case.contact_post_id = contact_post.ID
@@ -28,7 +28,7 @@ $query = "
 	GROUP BY
 		credit_case.id
 	;
-";
+	SQL;
 
 $data = $wpdb->get_results( $query );
 
@@ -40,7 +40,7 @@ get_header();
 		<tr>
 			<th scope="col"><?php esc_html_e( 'ID', 'orbis-credit-cases' ); ?></th>
 			<th scope="col"><?php esc_html_e( 'Date', 'orbis-credit-cases' ); ?></th>
-			<th scope="col"><?php esc_html_e( 'Company', 'orbis-credit-cases' ); ?></th>
+			<th scope="col"><?php esc_html_e( 'Customer', 'orbis-credit-cases' ); ?></th>
 			<th scope="col"><?php esc_html_e( 'Contact', 'orbis-credit-cases' ); ?></th>
 			<th scope="col"><?php esc_html_e( 'Amount', 'orbis-credit-cases' ); ?></th>
 		</tr>
@@ -71,7 +71,7 @@ get_header();
 					<?php echo \esc_html( $item->credit_case_created_at ); ?>
 				</td>
 				<td>
-					<?php echo \esc_html( $item->company_name ); ?>
+					<?php echo \esc_html( $item->customer_name ); ?>
 				</td>
 				<td>
 					<?php echo \esc_html( $item->contact_name ); ?>
