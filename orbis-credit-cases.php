@@ -32,14 +32,14 @@ class OrbisCreditCasesPlugin {
 
 	public function setup() {
 		// Actions
-		add_action( 'init', array( $this, 'init' ) );
+		add_action( 'init', [ $this, 'init' ] );
 
-		add_filter( 'query_vars', array( $this, 'query_vars' ) );
+		add_filter( 'query_vars', [ $this, 'query_vars' ] );
 
-		add_filter( 'template_include', array( $this, 'template_include_credit_cases' ) );
-		add_filter( 'template_include', array( $this, 'template_include_credit_case' ) );
+		add_filter( 'template_include', [ $this, 'template_include_credit_cases' ] );
+		add_filter( 'template_include', [ $this, 'template_include_credit_case' ] );
 
-		add_filter( 'the_content', array( $this, 'the_content' ) );
+		add_filter( 'the_content', [ $this, 'the_content' ] );
 	}
 
 
@@ -54,63 +54,66 @@ class OrbisCreditCasesPlugin {
 		// Matching
 		add_rewrite_rule(
 			'orbis-credit-cases/?$',
-			array(
+			[
 				'orbis_credit_cases' => true,
-			),
+			],
 			'top'
 		);
 
 		add_rewrite_rule(
 			'orbis-credit-cases/' . $match_dir . '/?$',
-			array(
+			[
 				'orbis_credit_cases'   => true,
 				'orbis_credit_case_id' => '$matches[1]',
-			),
+			],
 			'top'
 		);
 
-		register_post_type( 'orbis_credit_case', array(
-			'labels'             => array(
-				'name'               => _x( 'Credit Cases', 'post type general name', 'orbis-credit-cases' ),
-				'singular_name'      => _x( 'Credit Case', 'post type singular name', 'orbis-credit-cases' ),
-				'menu_name'          => _x( 'Credit Cases', 'admin menu', 'orbis-credit-cases' ),
-				'name_admin_bar'     => _x( 'Credit Case', 'add new on admin bar', 'orbis-credit-cases' ),
-				'add_new'            => _x( 'Add New', 'credit-case', 'orbis-credit-cases' ),
-				'add_new_item'       => __( 'Add New Credit Case', 'orbis-credit-cases' ),
-				'new_item'           => __( 'New Credit Case', 'orbis-credit-cases' ),
-				'edit_item'          => __( 'Edit Credit Case', 'orbis-credit-cases' ),
-				'view_item'          => __( 'View Credit Case', 'orbis-credit-cases' ),
-				'all_items'          => __( 'All Credit Cases', 'orbis-credit-cases' ),
-				'search_items'       => __( 'Search Credit Cases', 'orbis-credit-cases' ),
-				'parent_item_colon'  => __( 'Parent Credit Case:', 'orbis-credit-cases' ),
-				'not_found'          => __( 'No credit cases found.', 'orbis-credit-cases' ),
-				'not_found_in_trash' => __( 'No credit cases found in Trash.', 'orbis-credit-cases' ),
-			),
-			'description'        => __( 'Description.', 'orbis-credit-cases' ),
-			'public'             => true,
-			'publicly_queryable' => true,
-			'show_ui'            => true,
-			'show_in_menu'       => true,
-			'query_var'          => true,
-			'rewrite'            => array(
-				'slug'       => 'credit-cases',
-				'with_front' => false,
-			),
-			'menu_icon'          => 'dashicons-category',
-			'capability_type'    => 'post',
-			'has_archive'        => true,
-			'show_in_rest'       => true,
-			'rest_base'          => 'orbis/credit-cases',
-			'hierarchical'       => false,
-			'menu_position'      => null,
-			'supports'           => array(
-				'title',
-				'editor',
-				'comments',
-				'revisions',
-				'author',
-			),
-		) );
+		register_post_type(
+			'orbis_credit_case',
+			[
+				'labels'             => [
+					'name'               => _x( 'Credit Cases', 'post type general name', 'orbis-credit-cases' ),
+					'singular_name'      => _x( 'Credit Case', 'post type singular name', 'orbis-credit-cases' ),
+					'menu_name'          => _x( 'Credit Cases', 'admin menu', 'orbis-credit-cases' ),
+					'name_admin_bar'     => _x( 'Credit Case', 'add new on admin bar', 'orbis-credit-cases' ),
+					'add_new'            => _x( 'Add New', 'credit-case', 'orbis-credit-cases' ),
+					'add_new_item'       => __( 'Add New Credit Case', 'orbis-credit-cases' ),
+					'new_item'           => __( 'New Credit Case', 'orbis-credit-cases' ),
+					'edit_item'          => __( 'Edit Credit Case', 'orbis-credit-cases' ),
+					'view_item'          => __( 'View Credit Case', 'orbis-credit-cases' ),
+					'all_items'          => __( 'All Credit Cases', 'orbis-credit-cases' ),
+					'search_items'       => __( 'Search Credit Cases', 'orbis-credit-cases' ),
+					'parent_item_colon'  => __( 'Parent Credit Case:', 'orbis-credit-cases' ),
+					'not_found'          => __( 'No credit cases found.', 'orbis-credit-cases' ),
+					'not_found_in_trash' => __( 'No credit cases found in Trash.', 'orbis-credit-cases' ),
+				],
+				'description'        => __( 'Description.', 'orbis-credit-cases' ),
+				'public'             => true,
+				'publicly_queryable' => true,
+				'show_ui'            => true,
+				'show_in_menu'       => true,
+				'query_var'          => true,
+				'rewrite'            => [
+					'slug'       => 'credit-cases',
+					'with_front' => false,
+				],
+				'menu_icon'          => 'dashicons-category',
+				'capability_type'    => 'post',
+				'has_archive'        => true,
+				'show_in_rest'       => true,
+				'rest_base'          => 'orbis/credit-cases',
+				'hierarchical'       => false,
+				'menu_position'      => null,
+				'supports'           => [
+					'title',
+					'editor',
+					'comments',
+					'revisions',
+					'author',
+				],
+			] 
+		);
 	}
 
 	/**
@@ -187,7 +190,7 @@ class OrbisCreditCasesPlugin {
 
 		$content .= \sprintf(
 			'<p><a href="%s">%s</a></p>',
-			\esc_url ( $credit_case_url ),
+			\esc_url( $credit_case_url ),
 			\esc_html( $credit_case_url )
 		);
 

@@ -63,10 +63,10 @@ $invoices = $wpdb->get_results( $query );
 /**
  * Interest
  *
- * -	2019-06-21 - 2019-21-31 » 8%
- * -	2020-01-01 - 2020-06-02 » 8%
+ * -    2019-06-21 - 2019-21-31 » 8%
+ * -    2020-01-01 - 2020-06-02 » 8%
  */
-$interests = array(
+$interests = [
 	'01-01-2020' => 8.00,
 	'01-07-2019' => 8.00,
 	'01-01-2019' => 8.00,
@@ -119,40 +119,40 @@ $interests = array(
 	'01-11-1972' => 8.00,
 	'01-03-1971' => 9.00,
 	'01-01-1934' => 5.00,
-);
+];
 
-$collection_costs = array(
-	1 => (object) array(
+$collection_costs = [
+	1 => (object) [
 		'index'      => 1,
 		'max'        => 2500,
 		'percentage' => 15,
 		'min_costs'  => 40,
-	),
-	2 => (object) array(
+	],
+	2 => (object) [
 		'index'      => 2,
 		'max'        => 2500,
 		'percentage' => 10,
 		'min_costs'  => null,
-	),
-	3 => (object) array(
+	],
+	3 => (object) [
 		'index'      => 3,
 		'max'        => 5000,
 		'percentage' => 5,
 		'min_costs'  => null,
-	),
-	4 => (object) array(
+	],
+	4 => (object) [
 		'index'      => 4,
 		'max'        => 190000,
 		'percentage' => 1,
 		'min_costs'  => null,
-	),
-	5 => (object) array(
+	],
+	5 => (object) [
 		'index'      => 5,
 		'max'        => null,
 		'percentage' => 0.5,
 		'min_costs'  => null,
-	),
-);
+	],
+];
 
 function orbis_credit_case_get_collection_costs( $amount, $collection_costs ) {
 	$left = $amount;
@@ -183,20 +183,20 @@ function orbis_credit_case_get_collection_costs( $amount, $collection_costs ) {
 
 $collection_costs = orbis_credit_case_get_collection_costs( $item->credit_case_amount, $collection_costs );
 
-$interest_objects = array();
+$interest_objects = [];
 
 foreach ( $interests as $date => $percentage ) {
-	$interest_objects[ $date ] = (object) array(
+	$interest_objects[ $date ] = (object) [
 		'date'       => new \DateTimeImmutable( $date ),
 		'percentage' => $percentage,
-	); 
+	]; 
 }
 
 $next = null;
 
 foreach ( $interest_objects as $interest_object ) {
 	if ( null !== $next ) {
-		$next->previous = $interest_object;
+		$next->previous       = $interest_object;
 		$next->previous->next = $next;
 	}
 
@@ -226,9 +226,12 @@ if ( filter_input( INPUT_GET, 'debug_interest' ) ) {
 }
 
 function orbis_credit_case_get_interest_percentage( $interest_objects, $date ) {
-	$test = \array_filter( $interest_objects, function( $item ) use ( $date ) {
-		return $item->date <= $date;
-	} );
+	$test = \array_filter(
+		$interest_objects,
+		function ( $item ) use ( $date ) {
+			return $item->date <= $date;
+		} 
+	);
 
 	return \reset( $test );
 }
@@ -238,7 +241,7 @@ $today = new \DateTimeImmutable();
 $interest_rate_per_year = 8;
 $interest_rate_per_day  = $interest_rate_per_year / 365;
 
-$mutations = array();
+$mutations = [];
 
 $previous = null;
 
@@ -251,7 +254,7 @@ foreach ( $invoices as $invoice ) {
 }
 
 foreach ( $invoices as $invoice ) {
-	$invoice->interest_periods = array();
+	$invoice->interest_periods = [];
 
 	$invoice_due_date = new \DateTimeImmutable( $invoice->invoice_due_date );
 
@@ -262,10 +265,10 @@ foreach ( $invoices as $invoice ) {
 		$start_date = max( $invoice_due_date, $first_day_of_period );
 		$end_date   = min( $today, $last_day_of_period );
 
-		$invoice->interest_periods[] = (object) array(
+		$invoice->interest_periods[] = (object) [
 			'start_date' => $start_date,
 			'end_date'   => $end_date,
-		);
+		];
 
 		$first_day_of_period = $first_day_of_period->modify( '+1 year' );
 		$last_day_of_period  = $last_day_of_period->modify( '+1 year' );
@@ -281,7 +284,7 @@ foreach ( $invoices as $invoice ) {
 		$period->interest = ( ( $period->amount / 365 ) * $difference->days ) * ( 8 / 100 );
 		$period->days     = $difference->days;
 
-		$amount = $amount + $period->interest;
+		$amount   = $amount + $period->interest;
 		$interest = $interest + $period->interest;
 	}
 
@@ -502,7 +505,7 @@ $total_collection_costs = \array_sum( \wp_list_pluck( $collection_costs, 'costs'
 
 $n = 1;
 
-$rows = array();
+$rows = [];
 
 $first_invoice = \reset( $invoices );
 
@@ -512,17 +515,20 @@ $last_date = new \DateTimeImmutable();
 
 $today = new \DateTimeImmutable();
 
-$rente_dagen = array_filter( $interest_objects, function( $item ) use ( $first_date, $last_date ) {
-	return $item->date >= $first_date && $item->date < $last_date;
-} );
+$rente_dagen = array_filter(
+	$interest_objects,
+	function ( $item ) use ( $first_date, $last_date ) {
+		return $item->date >= $first_date && $item->date < $last_date;
+	} 
+);
 
 foreach ( $rente_dagen as $item ) {
 	$key = $item->date->format( 'Y-m-d' );
 
 	if ( ! array_key_exists( $key, $rows ) ) {
-		$rows[ $key ] = (object) array(
-			'date'    => $item->date,
-		);
+		$rows[ $key ] = (object) [
+			'date' => $item->date,
+		];
 	}
 
 	$rows[ $key ]->new_rate = $item;
@@ -534,9 +540,9 @@ foreach ( $invoices as $invoice ) {
 	$key = $date->format( 'Y-m-d' );
 
 	if ( ! array_key_exists( $key, $rows ) ) {
-		$rows[ $key ] = (object) array(
-			'date'    => $date,
-		);
+		$rows[ $key ] = (object) [
+			'date' => $date,
+		];
 	}
 
 	$rows[ $key ]->invoice = $invoice;
@@ -548,21 +554,24 @@ foreach ( $period as $date ) {
 	$key = $date->format( 'Y-m-d' );
 
 	if ( ! array_key_exists( $key, $rows ) ) {
-		$rows[ $key ] = (object) array(
-			'date'    => $date,
-		);
+		$rows[ $key ] = (object) [
+			'date' => $date,
+		];
 	}
 
 	$rows[ $key ]->new_period = true;
 }
 
-usort( $rows, function( $a, $b ) {
-	if ( $a->date == $b->date ) {
-		return 0;
-	}
+usort(
+	$rows,
+	function ( $a, $b ) {
+		if ( $a->date == $b->date ) {
+			return 0;
+		}
 
-	return ( $a->date < $b->date ) ? -1 : 1;
-} );
+		return ( $a->date < $b->date ) ? -1 : 1;
+	} 
+);
 
 $previous = null;
 
@@ -614,7 +623,7 @@ foreach ( $rows as $item ) {
 
 	$period_amount = ( $amount / $item->total_days ) * $item->days;
 
-	$item->amount   =  $amount;
+	$item->amount   = $amount;
 	$item->interest = ( $period_amount / 100 ) * $interest_object->percentage;
 
 	$rollup = $rollup + $item->interest;
@@ -745,17 +754,20 @@ $total_interest = array_sum( \wp_list_pluck( $rows, 'interest' ) );
 		<table>
 			<tr>
 				<th scope="row" align="left" style="text-align: left;">Datum</th>
-				<td><?php
+				<td>
+				<?php
 
 				$credit_case_date = new \DateTimeImmutable( $credit_case->credit_case_created_at );
 
 				echo \esc_html( $credit_case_date->format( 'd-m-Y' ) );
 
-				?></td>
+				?>
+				</td>
 			</tr>
 			<tr>
 				<th scope="row" align="left" style="text-align: left;">Referentie</th>
-				<td><?php 
+				<td>
+				<?php 
 
 				$twinfield_customer_id = get_post_meta( $credit_case->customer_post_id, '_twinfield_customer_id', true );
 
@@ -763,7 +775,8 @@ $total_interest = array_sum( \wp_list_pluck( $rows, 'interest' ) );
 				echo ' ';
 				echo \esc_html( $credit_case->credit_case_id );
 
-				?></td>
+				?>
+				</td>
 			</tr>
 			<tr>
 				<th scope="row" align="left" style="text-align: left;">Betreft</th>
@@ -843,17 +856,20 @@ $total_interest = array_sum( \wp_list_pluck( $rows, 'interest' ) );
 		<table>
 			<tr>
 				<th scope="row" align="left" style="text-align: left;">Datum</th>
-				<td><?php
+				<td>
+				<?php
 
 				$credit_case_date = new \DateTimeImmutable( $credit_case->credit_case_created_at );
 
 				echo \esc_html( $credit_case_date->format( 'd-m-Y' ) );
 
-				?></td>
+				?>
+				</td>
 			</tr>
 			<tr>
 				<th scope="row" align="left" style="text-align: left;">Referentie</th>
-				<td><?php 
+				<td>
+				<?php 
 
 				$twinfield_customer_id = get_post_meta( $credit_case->customer_post_id, '_twinfield_customer_id', true );
 
@@ -862,7 +878,8 @@ $total_interest = array_sum( \wp_list_pluck( $rows, 'interest' ) );
 				echo \esc_html( $credit_case->credit_case_id );
 				echo ' 0';
 
-				?></td>
+				?>
+				</td>
 			</tr>
 			<tr>
 				<th scope="row" align="left" style="text-align: left;">Betreft</th>
