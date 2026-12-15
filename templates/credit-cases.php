@@ -1,8 +1,10 @@
 <?php
-
 /**
  * Credit cases template.
+ *
+ * @package Pronamic\Orbis\CreditCases
  */
+
 global $wpdb;
 
 $query = <<<SQL
@@ -30,7 +32,7 @@ $query = <<<SQL
 	;
 	SQL;
 
-$data = $wpdb->get_results( $query );
+$data = $wpdb->get_results( $query ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- No user input in query.
 
 get_header();
 

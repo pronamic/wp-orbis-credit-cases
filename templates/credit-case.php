@@ -1,64 +1,66 @@
 <?php
-
 /**
  * Credit case template.
+ *
+ * @package Pronamic\Orbis\CreditCases
  */
+
 global $wpdb;
 
 $credit_case_id = get_query_var( 'orbis_credit_case_id' );
 
-$query = $wpdb->prepare(
-	<<<SQL
-	SELECT
-		credit_case.id AS credit_case_id,
-		credit_case.created_at AS credit_case_created_at,
-		customer.name AS customer_name,
-		customer.post_id AS customer_post_id,
-		contact_post.post_title AS contact_name,
-		contact_post.ID AS contact_post_id,
-		SUM( credit_case_invoice.invoice_amount ) AS credit_case_amount
-	FROM
-		orbis_credit_cases AS credit_case
-			LEFT JOIN
-		{$wpdb->prefix}orbis_contacts AS customer
-				ON credit_case.customer_id = customer.id
-			LEFT JOIN
-		$wpdb->posts AS contact_post
-				ON credit_case.contact_post_id = contact_post.ID
-			LEFT JOIN
-		orbis_credit_case_invoices AS credit_case_invoice
-				ON credit_case_invoice.credit_case_id = credit_case.id
-	WHERE
-		credit_case.id = %d
-	GROUP BY
-		credit_case.id
-	LIMIT
-		1
-	;
-	SQL,
-	$credit_case_id
+$item = $wpdb->get_row(
+	$wpdb->prepare(
+		<<<SQL
+		SELECT
+			credit_case.id AS credit_case_id,
+			credit_case.created_at AS credit_case_created_at,
+			customer.name AS customer_name,
+			customer.post_id AS customer_post_id,
+			contact_post.post_title AS contact_name,
+			contact_post.ID AS contact_post_id,
+			SUM( credit_case_invoice.invoice_amount ) AS credit_case_amount
+		FROM
+			orbis_credit_cases AS credit_case
+				LEFT JOIN
+			{$wpdb->prefix}orbis_contacts AS customer
+					ON credit_case.customer_id = customer.id
+				LEFT JOIN
+			$wpdb->posts AS contact_post
+					ON credit_case.contact_post_id = contact_post.ID
+				LEFT JOIN
+			orbis_credit_case_invoices AS credit_case_invoice
+					ON credit_case_invoice.credit_case_id = credit_case.id
+		WHERE
+			credit_case.id = %d
+		GROUP BY
+			credit_case.id
+		LIMIT
+			1
+		;
+		SQL,
+		$credit_case_id
+	)
 );
-
-$item = $wpdb->get_row( $query );
 
 $credit_case = $item;
 
-$query = $wpdb->prepare(
-	<<<'SQL'
-	SELECT
-		*
-	FROM
-		orbis_credit_case_invoices AS credit_case_invoice
-	WHERE
-		credit_case_invoice.credit_case_id = %d
-	ORDER BY
-		credit_case_invoice.invoice_due_date
-	;
-	SQL,
-	$credit_case_id
+$invoices = $wpdb->get_results(
+	$wpdb->prepare(
+		<<<'SQL'
+		SELECT
+			*
+		FROM
+			orbis_credit_case_invoices AS credit_case_invoice
+		WHERE
+			credit_case_invoice.credit_case_id = %d
+		ORDER BY
+			credit_case_invoice.invoice_due_date
+		;
+		SQL,
+		$credit_case_id
+	)
 );
-
-$invoices = $wpdb->get_results( $query );
 
 /**
  * Interest
@@ -154,6 +156,13 @@ $collection_costs = [
 	],
 ];
 
+/**
+ * Get collection costs.
+ *
+ * @param float    $amount           Amount.
+ * @param object[] $collection_costs Collection costs.
+ * @return object[]
+ */
 function orbis_credit_case_get_collection_costs( $amount, $collection_costs ) {
 	$left = $amount;
 
@@ -211,13 +220,7 @@ foreach ( $interest_objects as $interest_object ) {
 	}
 }
 
-/*
-$interest_objects = \array_filter( $interest_objects, function( $item ) {
-	return $item->changed;
-} );
-*/
-
-if ( filter_input( INPUT_GET, 'debug_interest' ) ) {
+if ( filter_input( INPUT_GET, 'debug_interest', FILTER_VALIDATE_BOOLEAN ) ) {
 	echo '<pre>';
 	foreach ( $interest_objects as $interest_object ) {
 		echo $interest_object->date->format( 'd-m-Y' ), ' - ', $interest_object->percentage, ' - ', $interest_object->changed ? 'Yes' : 'No', PHP_EOL;
@@ -225,6 +228,13 @@ if ( filter_input( INPUT_GET, 'debug_interest' ) ) {
 	echo '</pre>';
 }
 
+/**
+ * Get interest percentage.
+ *
+ * @param object[]           $interest_objects Interest objects.
+ * @param \DateTimeInterface $date             Date.
+ * @return object|false
+ */
 function orbis_credit_case_get_interest_percentage( $interest_objects, $date ) {
 	$test = \array_filter(
 		$interest_objects,
@@ -298,7 +308,8 @@ get_header();
 	<?php
 
 	printf(
-		__( 'Orbis Credit Case %s', 'orbis-credit-cases' ),
+		/* translators: %s: Credit case ID. */
+		\esc_html__( 'Orbis Credit Case %s', 'orbis-credit-cases' ),
 		\esc_html( $credit_case_id )
 	);
 
@@ -382,8 +393,8 @@ get_header();
 
 	<tfoot>
 		<tr>
-			<th scope="row" colspan="4" class="text-right"><?php esc_html_e( 'Total', 'orbis-credit-cases' ); ?>
-			<td><?php echo number_format_i18n( array_sum( wp_list_pluck( $invoices, 'invoice_amount' ) ), 2 ); ?>
+			<th scope="row" colspan="4" class="text-right"><?php esc_html_e( 'Total', 'orbis-credit-cases' ); ?></th>
+			<td><?php echo \esc_html( number_format_i18n( array_sum( wp_list_pluck( $invoices, 'invoice_amount' ) ), 2 ) ); ?></td>
 		</tr>
 	</tfoot>
 
@@ -443,7 +454,7 @@ $total_collection_costs = \array_sum( \wp_list_pluck( $collection_costs, 'costs'
 	<tfoot>
 		<tr>
 			<th scope="row"><?php esc_html_e( 'Total', 'orbis-credit-cases' ); ?></th>
-			<td><?php echo number_format_i18n( $total_collection_costs, 2 ); ?></td>
+			<td><?php echo \esc_html( number_format_i18n( $total_collection_costs, 2 ) ); ?></td>
 		</tr>
 	</tfoot>
 
@@ -458,32 +469,32 @@ $total_collection_costs = \array_sum( \wp_list_pluck( $collection_costs, 'costs'
 					if ( 1 === $collection_cost->index && $collection_cost->amount === $collection_cost->max ) {
 						printf( 
 							'%s on the first %s',
-							$collection_cost->percentage . '%',
-							number_format_i18n( $collection_cost->amount, 2 )
+							\esc_html( $collection_cost->percentage . '%' ),
+							\esc_html( number_format_i18n( $collection_cost->amount, 2 ) )
 						);
 					} elseif ( 1 === $collection_cost->index && $collection_cost->amount < $collection_cost->max ) {
 						printf(
 							'%s on %s',
-							$collection_cost->percentage . '%',
-							number_format_i18n( $collection_cost->amount, 2 )
+							\esc_html( $collection_cost->percentage . '%' ),
+							\esc_html( number_format_i18n( $collection_cost->amount, 2 ) )
 						);
 					} elseif ( $collection_cost->amount === $collection_cost->max ) {
 						printf( 
 							'%s on the next %s',
-							$collection_cost->percentage . '%',
-							number_format_i18n( $collection_cost->amount, 2 )
+							\esc_html( $collection_cost->percentage . '%' ),
+							\esc_html( number_format_i18n( $collection_cost->amount, 2 ) )
 						);
 					} elseif ( $collection_cost->amount < $collection_cost->max ) {
 						printf(
 							'%s on the remaining %s',
-							$collection_cost->percentage . '%',
-							number_format_i18n( $collection_cost->amount, 2 )
+							\esc_html( $collection_cost->percentage . '%' ),
+							\esc_html( number_format_i18n( $collection_cost->amount, 2 ) )
 						);
 					} else {
 						printf(
 							'%s on the remaining %s',
-							$collection_cost->percentage . '%',
-							number_format_i18n( $collection_cost->amount, 2 )
+							\esc_html( $collection_cost->percentage . '%' ),
+							\esc_html( number_format_i18n( $collection_cost->amount, 2 ) )
 						);
 					}
 
@@ -682,8 +693,8 @@ $total_interest = array_sum( \wp_list_pluck( $rows, 'interest' ) );
 
 						\printf(
 							'%s%s',
-							$item->invoice->invoice_amount < 0 ? '-' : '+',
-							\number_format_i18n( $item->invoice->invoice_amount, 2 )
+							\esc_html( $item->invoice->invoice_amount < 0 ? '-' : '+' ),
+							\esc_html( \number_format_i18n( $item->invoice->invoice_amount, 2 ) )
 						);
 						
 						?>
@@ -780,7 +791,7 @@ $total_interest = array_sum( \wp_list_pluck( $rows, 'interest' ) );
 			</tr>
 			<tr>
 				<th scope="row" align="left" style="text-align: left;">Betreft</th>
-				<td>Openstaande Pronamic facturen (<?php echo \implode( ', ', \wp_list_pluck( $invoices, 'invoice_number' ) ); ?>)</td>
+				<td>Openstaande Pronamic facturen (<?php echo \esc_html( \implode( ', ', \wp_list_pluck( $invoices, 'invoice_number' ) ) ); ?>)</td>
 			</tr>
 		</table>
 		<br>
@@ -805,9 +816,9 @@ $total_interest = array_sum( \wp_list_pluck( $rows, 'interest' ) );
 
 			<tfoot>
 				<tr>
-					<th colspan="3" scope="row" align="left" style="text-align: left;">Totaal verschuldigd</td>
+					<th colspan="3" scope="row" align="left" style="text-align: left;">Totaal verschuldigd</th>
 					<td style="border-top: 1px solid #000;">€</td>
-					<td style="border-top: 1px solid #000; text-align: right;" align="right" ><?php echo number_format_i18n( array_sum( wp_list_pluck( $invoices, 'invoice_amount' ) ), 2 ); ?></td>
+					<td style="border-top: 1px solid #000; text-align: right;" align="right" ><?php echo \esc_html( number_format_i18n( array_sum( wp_list_pluck( $invoices, 'invoice_amount' ) ), 2 ) ); ?></td>
 				</tr>
 			</tfoot>
 
@@ -912,9 +923,9 @@ $total_interest = array_sum( \wp_list_pluck( $rows, 'interest' ) );
 
 			<tfoot>
 				<tr>
-					<th colspan="3" scope="row" align="left" style="text-align: left;">Totaal verschuldigd</td>
+					<th colspan="3" scope="row" align="left" style="text-align: left;">Totaal verschuldigd</th>
 					<td style="border-top: 1px solid #000;">€</td>
-					<td style="border-top: 1px solid #000; text-align: right;" align="right" ><?php echo number_format_i18n( array_sum( wp_list_pluck( $invoices, 'invoice_amount' ) ), 2 ); ?></td>
+					<td style="border-top: 1px solid #000; text-align: right;" align="right" ><?php echo \esc_html( number_format_i18n( array_sum( wp_list_pluck( $invoices, 'invoice_amount' ) ), 2 ) ); ?></td>
 				</tr>
 			</tfoot>
 
@@ -947,7 +958,7 @@ $total_interest = array_sum( \wp_list_pluck( $rows, 'interest' ) );
 		<br>
 		Na de eerdergenoemde 14 dagen zal de vordering als incasso behandeld worden en maken wij
 		aanspraak op vergoeding van kosten. Naast bovengenoemde hoofdsom bent u dan incassokosten
-		verschuldigd. De hiermee gemoeide wettelijke incassokosten bedragen €&nbsp;<?php echo number_format_i18n( $total_collection_costs, 2 ); ?>
+		verschuldigd. De hiermee gemoeide wettelijke incassokosten bedragen €&nbsp;<?php echo \esc_html( number_format_i18n( $total_collection_costs, 2 ) ); ?>
 		<br>
 		Wij hopen dat u voor een tijdige betaling zorgt en dat daarmee de incassomaatregelen achterwege
 		kunnen blijven.<br>

@@ -1,23 +1,29 @@
 <?php
-/*
-Plugin Name: Orbis Credit Cases
-Plugin URI: https://www.pronamic.eu/plugins/orbis-credit-cases/
-Description: Orbis Credit Cases.
+/**
+ * Orbis Credit Cases
+ *
+ * @author    Pronamic
+ * @copyright 2026 Pronamic
+ * @license   GPL-2.0-or-later
+ * @package   Pronamic\Orbis\CreditCases
+ *
+ * @wordpress-plugin
+ * Plugin Name:       Orbis Credit Cases
+ * Plugin URI:        https://www.pronamic.eu/plugins/orbis-credit-cases/
+ * Description:       Orbis Credit Cases.
+ * Version:           1.0.0
+ * Requires at least: 3.0
+ * Author:            Pronamic
+ * Author URI:        https://www.pronamic.eu/
+ * Text Domain:       orbis-credit-cases
+ * Domain Path:       /languages/
+ * License:           GPL
+ * GitHub URI:        https://github.com/wp-orbis/wp-orbis-credit-cases
+ */
 
-Version: 1.0.0
-Requires at least: 3.0
-
-Author: Pronamic
-Author URI: https://www.pronamic.eu/
-
-Text Domain: orbis-credit-cases
-Domain Path: /languages/
-
-License: GPL
-
-GitHub URI: https://github.com/wp-orbis/wp-orbis-credit-cases
-*/
-
+/**
+ * Orbis Credit Cases plugin.
+ */
 class OrbisCreditCasesPlugin {
 	/**
 	 * Plugin file.
@@ -26,12 +32,22 @@ class OrbisCreditCasesPlugin {
 	 */
 	public $file;
 
+	/**
+	 * Construct.
+	 *
+	 * @param string $file Plugin file.
+	 */
 	public function __construct( $file ) {
 		$this->file = $file;
 	}
 
+	/**
+	 * Setup.
+	 *
+	 * @return void
+	 */
 	public function setup() {
-		// Actions
+		// Actions.
 		add_action( 'init', [ $this, 'init' ] );
 
 		add_filter( 'query_vars', [ $this, 'query_vars' ] );
@@ -47,7 +63,7 @@ class OrbisCreditCasesPlugin {
 	 * Initailize.
 	 */
 	public function init() {
-		// Rewrite Rules
+		// Rewrite rules.
 		$match_dir = '([^/]+)';
 
 		// @see https://make.wordpress.org/core/2015/10/07/add_rewrite_rule-accepts-an-array-of-query-vars-in-wordpress-4-4/
@@ -132,7 +148,7 @@ class OrbisCreditCasesPlugin {
 	/**
 	 * Template include.
 	 *
-	 * @param string $template
+	 * @param string $template Template.
 	 * @return string
 	 */
 	public function template_include_credit_cases( $template ) {
@@ -150,7 +166,7 @@ class OrbisCreditCasesPlugin {
 	/**
 	 * Template include.
 	 *
-	 * @param string $template
+	 * @param string $template Template.
 	 * @return string
 	 */
 	public function template_include_credit_case( $template ) {
@@ -170,6 +186,8 @@ class OrbisCreditCasesPlugin {
 	 *
 	 * @link https://core.trac.wordpress.org/browser/tags/5.4/src/wp-includes/post-template.php#L253
 	 * @link https://developer.wordpress.org/reference/hooks/the_content/
+	 * @param string $content Content.
+	 * @return string
 	 */
 	public function the_content( $content ) {
 		global $wpdb;

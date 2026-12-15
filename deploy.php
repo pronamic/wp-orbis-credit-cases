@@ -2,7 +2,7 @@
 /**
  * Deploy
  *
- * @package Pronamic/WordPress/OrbisCreditCases
+ * @package Pronamic\Orbis\CreditCases
  */
 
 declare(strict_types=1);
