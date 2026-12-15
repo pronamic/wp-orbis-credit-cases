@@ -331,10 +331,10 @@ get_header();
 			<td>
 				<?php
 
-				$email_addresses = array(
-					\get_post_meta( $item->company_post_id, '_orbis_email', true ),
-					\get_post_meta( $item->company_post_id, '_orbis_invoice_email', true ),
-					\get_post_meta( $item->contact_post_id, '_orbis_email', true ),
+				$email_addresses = \array_merge(
+					(array) \get_post_meta( $item->company_post_id, '_orbis_contact_email', false ),
+					(array) \get_post_meta( $item->company_post_id, '_orbis_invoice_email', true ),
+					(array) \get_post_meta( $item->contact_post_id, '_orbis_contact_email', false )
 				);
 
 				$email_addresses = \array_filter( $email_addresses );
