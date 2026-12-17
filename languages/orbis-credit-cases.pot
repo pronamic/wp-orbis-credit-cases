@@ -1,0 +1,330 @@
+# Copyright (C) 2026 Pronamic
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Orbis Credit Cases 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/orbis-credit-cases\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-17T11:09:55+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: orbis-credit-cases\n"
+
+#. Plugin Name of the plugin
+#: orbis-credit-cases.php:11
+msgid "Orbis Credit Cases"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: orbis-credit-cases.php:12
+msgid "https://github.com/pronamic/wp-orbis-credit-cases"
+msgstr ""
+
+#. Description of the plugin
+#: orbis-credit-cases.php:13
+msgid "Manage credit cases for overdue invoices in Orbis, with statutory interest, collection costs and payment reminders."
+msgstr ""
+
+#. Author of the plugin
+#: orbis-credit-cases.php:16
+msgid "Pronamic"
+msgstr ""
+
+#. Author URI of the plugin
+#: orbis-credit-cases.php:17
+msgid "https://www.pronamic.eu/"
+msgstr ""
+
+#: orbis-credit-cases.php:92
+msgctxt "post type general name"
+msgid "Credit Cases"
+msgstr ""
+
+#: orbis-credit-cases.php:93
+msgctxt "post type singular name"
+msgid "Credit Case"
+msgstr ""
+
+#: orbis-credit-cases.php:94
+msgctxt "admin menu"
+msgid "Credit Cases"
+msgstr ""
+
+#: orbis-credit-cases.php:95
+msgctxt "add new on admin bar"
+msgid "Credit Case"
+msgstr ""
+
+#: orbis-credit-cases.php:96
+msgctxt "credit-case"
+msgid "Add New"
+msgstr ""
+
+#: orbis-credit-cases.php:97
+msgid "Add New Credit Case"
+msgstr ""
+
+#: orbis-credit-cases.php:98
+msgid "New Credit Case"
+msgstr ""
+
+#: orbis-credit-cases.php:99
+msgid "Edit Credit Case"
+msgstr ""
+
+#: orbis-credit-cases.php:100
+msgid "View Credit Case"
+msgstr ""
+
+#: orbis-credit-cases.php:101
+msgid "All Credit Cases"
+msgstr ""
+
+#: orbis-credit-cases.php:102
+msgid "Search Credit Cases"
+msgstr ""
+
+#: orbis-credit-cases.php:103
+msgid "Parent Credit Case:"
+msgstr ""
+
+#: orbis-credit-cases.php:104
+msgid "No credit cases found."
+msgstr ""
+
+#: orbis-credit-cases.php:105
+msgid "No credit cases found in Trash."
+msgstr ""
+
+#: orbis-credit-cases.php:107
+msgid "Credit cases for collecting overdue invoices."
+msgstr ""
+
+#: templates/credit-case.php:226
+msgid "Yes"
+msgstr ""
+
+#: templates/credit-case.php:226
+msgid "No"
+msgstr ""
+
+#. translators: %s: Credit case ID.
+#: templates/credit-case.php:312
+#, php-format
+msgid "Orbis Credit Case %s"
+msgstr ""
+
+#: templates/credit-case.php:322
+#: templates/credit-case.php:386
+#: templates/credit-cases.php:43
+msgid "ID"
+msgstr ""
+
+#: templates/credit-case.php:326
+#: templates/credit-case.php:772
+#: templates/credit-case.php:885
+#: templates/credit-cases.php:44
+msgid "Date"
+msgstr ""
+
+#: templates/credit-case.php:332
+#: templates/credit-cases.php:45
+msgid "Customer"
+msgstr ""
+
+#: templates/credit-case.php:338
+#: templates/credit-cases.php:46
+msgid "Contact"
+msgstr ""
+
+#: templates/credit-case.php:344
+msgid "Email"
+msgstr ""
+
+#: templates/credit-case.php:381
+msgid "Invoices"
+msgstr ""
+
+#: templates/credit-case.php:387
+#: templates/credit-case.php:826
+#: templates/credit-case.php:942
+msgid "Invoice Number"
+msgstr ""
+
+#: templates/credit-case.php:388
+#: templates/credit-case.php:827
+#: templates/credit-case.php:943
+msgid "Invoice Date"
+msgstr ""
+
+#: templates/credit-case.php:389
+#: templates/credit-case.php:828
+#: templates/credit-case.php:944
+msgid "Invoice Due Date"
+msgstr ""
+
+#: templates/credit-case.php:390
+#: templates/credit-case.php:666
+#: templates/credit-case.php:829
+#: templates/credit-case.php:945
+#: templates/credit-cases.php:47
+msgid "Amount"
+msgstr ""
+
+#: templates/credit-case.php:396
+#: templates/credit-case.php:456
+msgid "Total"
+msgstr ""
+
+#: templates/credit-case.php:428
+#: templates/credit-case.php:450
+msgid "Collection Costs"
+msgstr ""
+
+#: templates/credit-case.php:431
+msgid "For invoices dated after 1 July 2012."
+msgstr ""
+
+#: templates/credit-case.php:449
+msgid "Description"
+msgstr ""
+
+#. translators: 1: Percentage, 2: Amount.
+#: templates/credit-case.php:472
+#, php-format
+msgid "%1$s on the first %2$s"
+msgstr ""
+
+#. translators: 1: Percentage, 2: Amount.
+#: templates/credit-case.php:479
+#, php-format
+msgid "%1$s on %2$s"
+msgstr ""
+
+#. translators: 1: Percentage, 2: Amount.
+#: templates/credit-case.php:486
+#, php-format
+msgid "%1$s on the next %2$s"
+msgstr ""
+
+#. translators: 1: Percentage, 2: Amount.
+#: templates/credit-case.php:493
+#: templates/credit-case.php:500
+#, php-format
+msgid "%1$s on the remaining %2$s"
+msgstr ""
+
+#: templates/credit-case.php:518
+#: templates/credit-case.php:665
+msgid "Interest"
+msgstr ""
+
+#: templates/credit-case.php:661
+msgid "Period"
+msgstr ""
+
+#: templates/credit-case.php:662
+msgid "Days"
+msgstr ""
+
+#: templates/credit-case.php:663
+msgid "On Amount"
+msgstr ""
+
+#: templates/credit-case.php:664
+msgid "%"
+msgstr ""
+
+#: templates/credit-case.php:672
+msgid "Totals"
+msgstr ""
+
+#: templates/credit-case.php:687
+msgctxt "mutation"
+msgid "M"
+msgstr ""
+
+#: templates/credit-case.php:766
+msgid "Reminder of outstanding invoices"
+msgstr ""
+
+#: templates/credit-case.php:784
+#: templates/credit-case.php:897
+msgid "Reference"
+msgstr ""
+
+#: templates/credit-case.php:798
+#: templates/credit-case.php:912
+msgid "Subject"
+msgstr ""
+
+#. translators: %s: Invoice numbers.
+#: templates/credit-case.php:804
+#, php-format
+msgid "Outstanding Pronamic invoices (%s)"
+msgstr ""
+
+#. translators: The % is a placeholder for the name of the recipient, to be filled in manually.
+#: templates/credit-case.php:815
+msgid "Hi %,"
+msgstr ""
+
+#: templates/credit-case.php:819
+msgid "How are things with you? Are you managing to keep your head above water despite the coronavirus crisis? We are starting to feel the impact of the coronavirus crisis more and more."
+msgstr ""
+
+#: templates/credit-case.php:821
+msgid "In any case, we found some time for administrative work. While doing so, we noticed a number of outstanding items. Is it correct that the following invoices have not been paid yet?"
+msgstr ""
+
+#: templates/credit-case.php:835
+#: templates/credit-case.php:951
+msgid "Total due"
+msgstr ""
+
+#: templates/credit-case.php:868
+msgid "Could you please look into this and, if necessary, arrange the payment? Thanks in advance, we look forward to hearing from you!"
+msgstr ""
+
+#: templates/credit-case.php:870
+#: templates/credit-case.php:997
+msgid "Kind regards,"
+msgstr ""
+
+#: templates/credit-case.php:879
+#: templates/credit-case.php:913
+msgid "Final reminder / free-of-charge demand for payment"
+msgstr ""
+
+#. translators: The % is a placeholder for the name of the recipient, to be filled in manually.
+#: templates/credit-case.php:919
+msgid "Dear Mr. %,"
+msgstr ""
+
+#: templates/credit-case.php:923
+msgid "Our records show that you have not yet paid the claim below. You are currently in default of payment."
+msgstr ""
+
+#: templates/credit-case.php:925
+msgid "This message may have crossed your payment. In that case, please accept our apologies and disregard this message. If you have not paid yet, we hereby give you the opportunity to meet your obligation."
+msgstr ""
+
+#. translators: 1: IBAN, 2: Account holder name.
+#: templates/credit-case.php:931
+#, php-format
+msgid "We give you another 14 days to pay the amount due to bank account %1$s in the name of %2$s. The period of 14 days starts on the day after delivery of this final reminder. The specification of the claim is as follows:"
+msgstr ""
+
+#. translators: %s: Collection costs amount.
+#: templates/credit-case.php:988
+#, php-format
+msgid "After the aforementioned 14 days, the claim will be handed over for collection and we will claim compensation of costs. In addition to the principal sum mentioned above, you will then owe collection costs. The statutory collection costs involved amount to %s."
+msgstr ""
+
+#: templates/credit-case.php:995
+msgid "We trust that you will pay in time, so that collection measures will not be necessary."
+msgstr ""

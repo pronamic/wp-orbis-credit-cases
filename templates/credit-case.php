@@ -223,7 +223,7 @@ foreach ( $interest_objects as $interest_object ) {
 if ( filter_input( INPUT_GET, 'debug_interest', FILTER_VALIDATE_BOOLEAN ) ) {
 	echo '<pre>';
 	foreach ( $interest_objects as $interest_object ) {
-		echo $interest_object->date->format( 'd-m-Y' ), ' - ', $interest_object->percentage, ' - ', $interest_object->changed ? 'Yes' : 'No', PHP_EOL;
+		echo $interest_object->date->format( 'd-m-Y' ), ' - ', $interest_object->percentage, ' - ', $interest_object->changed ? esc_html__( 'Yes', 'orbis-credit-cases' ) : esc_html__( 'No', 'orbis-credit-cases' ), PHP_EOL;
 	}
 	echo '</pre>';
 }
@@ -428,7 +428,7 @@ get_header();
 <h3><?php \esc_html_e( 'Collection Costs', 'orbis-credit-cases' ); ?></h3>
 
 <p>
-	Voor facturen van na 1 juli 2012.
+	<?php \esc_html_e( 'For invoices dated after 1 July 2012.', 'orbis-credit-cases' ); ?>
 </p>
 
 <?php
@@ -446,8 +446,8 @@ $total_collection_costs = \array_sum( \wp_list_pluck( $collection_costs, 'costs'
 <table class="table table-striped">
 	<thead>
 		<tr>
-			<th scope="col">Omschrijving</th>
-			<th scope="col">Incassokosten</th>
+			<th scope="col"><?php \esc_html_e( 'Description', 'orbis-credit-cases' ); ?></th>
+			<th scope="col"><?php \esc_html_e( 'Collection Costs', 'orbis-credit-cases' ); ?></th>
 		</tr>
 	</thead>
 
@@ -468,31 +468,36 @@ $total_collection_costs = \array_sum( \wp_list_pluck( $collection_costs, 'costs'
 
 					if ( 1 === $collection_cost->index && $collection_cost->amount === $collection_cost->max ) {
 						printf( 
-							'%s on the first %s',
+							/* translators: 1: Percentage, 2: Amount. */
+							\esc_html__( '%1$s on the first %2$s', 'orbis-credit-cases' ),
 							\esc_html( $collection_cost->percentage . '%' ),
 							\esc_html( number_format_i18n( $collection_cost->amount, 2 ) )
 						);
 					} elseif ( 1 === $collection_cost->index && $collection_cost->amount < $collection_cost->max ) {
 						printf(
-							'%s on %s',
+							/* translators: 1: Percentage, 2: Amount. */
+							\esc_html__( '%1$s on %2$s', 'orbis-credit-cases' ),
 							\esc_html( $collection_cost->percentage . '%' ),
 							\esc_html( number_format_i18n( $collection_cost->amount, 2 ) )
 						);
 					} elseif ( $collection_cost->amount === $collection_cost->max ) {
 						printf( 
-							'%s on the next %s',
+							/* translators: 1: Percentage, 2: Amount. */
+							\esc_html__( '%1$s on the next %2$s', 'orbis-credit-cases' ),
 							\esc_html( $collection_cost->percentage . '%' ),
 							\esc_html( number_format_i18n( $collection_cost->amount, 2 ) )
 						);
 					} elseif ( $collection_cost->amount < $collection_cost->max ) {
 						printf(
-							'%s on the remaining %s',
+							/* translators: 1: Percentage, 2: Amount. */
+							\esc_html__( '%1$s on the remaining %2$s', 'orbis-credit-cases' ),
 							\esc_html( $collection_cost->percentage . '%' ),
 							\esc_html( number_format_i18n( $collection_cost->amount, 2 ) )
 						);
 					} else {
 						printf(
-							'%s on the remaining %s',
+							/* translators: 1: Percentage, 2: Amount. */
+							\esc_html__( '%1$s on the remaining %2$s', 'orbis-credit-cases' ),
 							\esc_html( $collection_cost->percentage . '%' ),
 							\esc_html( number_format_i18n( $collection_cost->amount, 2 ) )
 						);
@@ -657,8 +662,8 @@ $total_interest = array_sum( \wp_list_pluck( $rows, 'interest' ) );
 			<th scope="col"><?php esc_html_e( 'Days', 'orbis-credit-cases' ); ?></th>
 			<th scope="col" colspan="2"><?php esc_html_e( 'On Amount', 'orbis-credit-cases' ); ?></th>
 			<th scope="col"><?php esc_html_e( '%', 'orbis-credit-cases' ); ?></th>
-			<th scope="col" colspan="2"><?php esc_html_e( 'Rente', 'orbis-credit-cases' ); ?></th>
-			<th scope="col" colspan="2"><?php esc_html_e( 'Bedrag', 'orbis-credit-cases' ); ?></th>
+			<th scope="col" colspan="2"><?php esc_html_e( 'Interest', 'orbis-credit-cases' ); ?></th>
+			<th scope="col" colspan="2"><?php esc_html_e( 'Amount', 'orbis-credit-cases' ); ?></th>
 		</tr>
 	</thead>
 
@@ -679,7 +684,7 @@ $total_interest = array_sum( \wp_list_pluck( $rows, 'interest' ) );
 			<?php if ( $item->invoice ) : ?>
 
 				<tr>
-					<td>M</td>
+					<td><?php echo \esc_html_x( 'M', 'mutation', 'orbis-credit-cases' ); ?></td>
 					<td>
 						<?php echo \esc_html( $item->date->format( 'd-m-Y' ) ); ?>
 					</td>
@@ -758,13 +763,13 @@ $total_interest = array_sum( \wp_list_pluck( $rows, 'interest' ) );
 
 <div class="card mb-4">
 	<div class="card-header">
-		Herinnering openstaande facturen
+		<?php \esc_html_e( 'Reminder of outstanding invoices', 'orbis-credit-cases' ); ?>
 	</div>
 
 	<div class="card-body">
 		<table>
 			<tr>
-				<th scope="row" align="left" style="text-align: left;">Datum</th>
+				<th scope="row" align="left" style="text-align: left;"><?php \esc_html_e( 'Date', 'orbis-credit-cases' ); ?></th>
 				<td>
 				<?php
 
@@ -776,7 +781,7 @@ $total_interest = array_sum( \wp_list_pluck( $rows, 'interest' ) );
 				</td>
 			</tr>
 			<tr>
-				<th scope="row" align="left" style="text-align: left;">Referentie</th>
+				<th scope="row" align="left" style="text-align: left;"><?php \esc_html_e( 'Reference', 'orbis-credit-cases' ); ?></th>
 				<td>
 				<?php 
 
@@ -790,33 +795,44 @@ $total_interest = array_sum( \wp_list_pluck( $rows, 'interest' ) );
 				</td>
 			</tr>
 			<tr>
-				<th scope="row" align="left" style="text-align: left;">Betreft</th>
-				<td>Openstaande Pronamic facturen (<?php echo \esc_html( \implode( ', ', \wp_list_pluck( $invoices, 'invoice_number' ) ) ); ?>)</td>
+				<th scope="row" align="left" style="text-align: left;"><?php \esc_html_e( 'Subject', 'orbis-credit-cases' ); ?></th>
+				<td>
+				<?php
+
+				\printf(
+					/* translators: %s: Invoice numbers. */
+					\esc_html__( 'Outstanding Pronamic invoices (%s)', 'orbis-credit-cases' ),
+					\esc_html( \implode( ', ', \wp_list_pluck( $invoices, 'invoice_number' ) ) )
+				);
+
+				?>
+				</td>
 			</tr>
 		</table>
 		<br>
-		Hoi %,<br>
+		<?php
+		/* translators: The % is a placeholder for the name of the recipient, to be filled in manually. */
+		\esc_html_e( 'Hi %,', 'orbis-credit-cases' );
+		?>
 		<br>
-		Hoe gaat het bij jullie? Houden jullie het hoofd nog boven water ondanks de coronacrisis?
-		Wij beginnen de impact van de coronacrisis wel steeds meer te merken.<br>
 		<br>
-		In ieder geval hebben we wel wat tijd gevonden voor enkele administratieve werkzaamheden. Daarbij 
-		vielen ons een aantal openstaande posten op, kan het kloppen dat de volgende facturen nog 
-		niet betaald zijn?<br>
+		<?php \esc_html_e( 'How are things with you? Are you managing to keep your head above water despite the coronavirus crisis? We are starting to feel the impact of the coronavirus crisis more and more.', 'orbis-credit-cases' ); ?><br>
+		<br>
+		<?php \esc_html_e( 'In any case, we found some time for administrative work. While doing so, we noticed a number of outstanding items. Is it correct that the following invoices have not been paid yet?', 'orbis-credit-cases' ); ?><br>
 		<br>
 		<table width="100%">
 			<thead>
 				<tr>
-					<th scope="scope" align="left" style="text-align: left;">Factuurnummer</th>
-					<th scope="scope" align="left" style="text-align: left;">Factuurdatum</th>
-					<th scope="scope" align="left" style="text-align: left;">Vervaldatum</th>
-					<th scope="scope" align="left" style="text-align: left;" colspan="2">Bedrag</th>
+					<th scope="scope" align="left" style="text-align: left;"><?php \esc_html_e( 'Invoice Number', 'orbis-credit-cases' ); ?></th>
+					<th scope="scope" align="left" style="text-align: left;"><?php \esc_html_e( 'Invoice Date', 'orbis-credit-cases' ); ?></th>
+					<th scope="scope" align="left" style="text-align: left;"><?php \esc_html_e( 'Invoice Due Date', 'orbis-credit-cases' ); ?></th>
+					<th scope="scope" align="left" style="text-align: left;" colspan="2"><?php \esc_html_e( 'Amount', 'orbis-credit-cases' ); ?></th>
 				</tr>
 			</thead>
 
 			<tfoot>
 				<tr>
-					<th colspan="3" scope="row" align="left" style="text-align: left;">Totaal verschuldigd</th>
+					<th colspan="3" scope="row" align="left" style="text-align: left;"><?php \esc_html_e( 'Total due', 'orbis-credit-cases' ); ?></th>
 					<td style="border-top: 1px solid #000;">€</td>
 					<td style="border-top: 1px solid #000; text-align: right;" align="right" ><?php echo \esc_html( number_format_i18n( array_sum( wp_list_pluck( $invoices, 'invoice_amount' ) ), 2 ) ); ?></td>
 				</tr>
@@ -849,9 +865,9 @@ $total_interest = array_sum( \wp_list_pluck( $rows, 'interest' ) );
 			</tbody>
 		</table>
 		<br>
-		Zou je dit willen nakijken en indien nodig de betaling in orde willen maken? Alvast bedankt en we horen graag van je!<br>
+		<?php \esc_html_e( 'Could you please look into this and, if necessary, arrange the payment? Thanks in advance, we look forward to hearing from you!', 'orbis-credit-cases' ); ?><br>
 		<br>
-		Met vriendelijke groet,<br>
+		<?php \esc_html_e( 'Kind regards,', 'orbis-credit-cases' ); ?><br>
 		<br>
 		Remco Tolsma<br>
 		Pronamic
@@ -860,13 +876,13 @@ $total_interest = array_sum( \wp_list_pluck( $rows, 'interest' ) );
 
 <div class="card mb-4">
 	<div class="card-header">
-		Laatste herinnering / kosteloze aanmaning
+		<?php \esc_html_e( 'Final reminder / free-of-charge demand for payment', 'orbis-credit-cases' ); ?>
 	</div>
 
 	<div class="card-body">
 		<table>
 			<tr>
-				<th scope="row" align="left" style="text-align: left;">Datum</th>
+				<th scope="row" align="left" style="text-align: left;"><?php \esc_html_e( 'Date', 'orbis-credit-cases' ); ?></th>
 				<td>
 				<?php
 
@@ -878,7 +894,7 @@ $total_interest = array_sum( \wp_list_pluck( $rows, 'interest' ) );
 				</td>
 			</tr>
 			<tr>
-				<th scope="row" align="left" style="text-align: left;">Referentie</th>
+				<th scope="row" align="left" style="text-align: left;"><?php \esc_html_e( 'Reference', 'orbis-credit-cases' ); ?></th>
 				<td>
 				<?php 
 
@@ -893,37 +909,46 @@ $total_interest = array_sum( \wp_list_pluck( $rows, 'interest' ) );
 				</td>
 			</tr>
 			<tr>
-				<th scope="row" align="left" style="text-align: left;">Betreft</th>
-				<td>Laatste herinnering / kosteloze aanmaning</td>
+				<th scope="row" align="left" style="text-align: left;"><?php \esc_html_e( 'Subject', 'orbis-credit-cases' ); ?></th>
+				<td><?php \esc_html_e( 'Final reminder / free-of-charge demand for payment', 'orbis-credit-cases' ); ?></td>
 			</tr>
 		</table>
 		<br>
-		Geachte heer %,<br>
+		<?php
+		/* translators: The % is a placeholder for the name of the recipient, to be filled in manually. */
+		\esc_html_e( 'Dear Mr. %,', 'orbis-credit-cases' );
+		?>
 		<br>
-		Uit onze administratie blijkt dat u onderstaande vordering nog niet heeft voldaan. U bent op dit 
-		moment met betaling in verzuim.<br>
 		<br>
-		Het is mogelijk dat dit bericht uw betaling gekruist heeft. In dat geval bieden wij u onze
-		verontschuldigingen aan en mag u dit bericht als niet verzonden beschouwen. Indien u nog niet
-		betaald heeft, bieden wij u alsnog de gelegenheid om aan uw verplichting te voldoen.<br>
+		<?php \esc_html_e( 'Our records show that you have not yet paid the claim below. You are currently in default of payment.', 'orbis-credit-cases' ); ?><br>
 		<br>
-		Wij stellen u nog 14 dagen in de gelegenheid om het verschuldigde bedrag te betalen op
-		bankrekening NL56RABO0108634779 t.n.v. Pronamic. De termijn van 14 dagen vangt aan de dag na
-		bezorging van deze laatste herinnering. De specificatie van de vordering is als volgt:<br>
+		<?php \esc_html_e( 'This message may have crossed your payment. In that case, please accept our apologies and disregard this message. If you have not paid yet, we hereby give you the opportunity to meet your obligation.', 'orbis-credit-cases' ); ?><br>
+		<br>
+		<?php
+
+		\printf(
+			/* translators: 1: IBAN, 2: Account holder name. */
+			\esc_html__( 'We give you another 14 days to pay the amount due to bank account %1$s in the name of %2$s. The period of 14 days starts on the day after delivery of this final reminder. The specification of the claim is as follows:', 'orbis-credit-cases' ),
+			'NL56RABO0108634779',
+			'Pronamic'
+		);
+
+		?>
+		<br>
 		<br>
 		<table width="100%">
 			<thead>
 				<tr>
-					<th scope="scope" align="left" style="text-align: left;">Factuurnummer</th>
-					<th scope="scope" align="left" style="text-align: left;">Factuurdatum</th>
-					<th scope="scope" align="left" style="text-align: left;">Vervaldatum</th>
-					<th scope="scope" align="left" style="text-align: left;" colspan="2">Bedrag</th>
+					<th scope="scope" align="left" style="text-align: left;"><?php \esc_html_e( 'Invoice Number', 'orbis-credit-cases' ); ?></th>
+					<th scope="scope" align="left" style="text-align: left;"><?php \esc_html_e( 'Invoice Date', 'orbis-credit-cases' ); ?></th>
+					<th scope="scope" align="left" style="text-align: left;"><?php \esc_html_e( 'Invoice Due Date', 'orbis-credit-cases' ); ?></th>
+					<th scope="scope" align="left" style="text-align: left;" colspan="2"><?php \esc_html_e( 'Amount', 'orbis-credit-cases' ); ?></th>
 				</tr>
 			</thead>
 
 			<tfoot>
 				<tr>
-					<th colspan="3" scope="row" align="left" style="text-align: left;">Totaal verschuldigd</th>
+					<th colspan="3" scope="row" align="left" style="text-align: left;"><?php \esc_html_e( 'Total due', 'orbis-credit-cases' ); ?></th>
 					<td style="border-top: 1px solid #000;">€</td>
 					<td style="border-top: 1px solid #000; text-align: right;" align="right" ><?php echo \esc_html( number_format_i18n( array_sum( wp_list_pluck( $invoices, 'invoice_amount' ) ), 2 ) ); ?></td>
 				</tr>
@@ -956,14 +981,20 @@ $total_interest = array_sum( \wp_list_pluck( $rows, 'interest' ) );
 			</tbody>
 		</table>
 		<br>
-		Na de eerdergenoemde 14 dagen zal de vordering als incasso behandeld worden en maken wij
-		aanspraak op vergoeding van kosten. Naast bovengenoemde hoofdsom bent u dan incassokosten
-		verschuldigd. De hiermee gemoeide wettelijke incassokosten bedragen €&nbsp;<?php echo \esc_html( number_format_i18n( $total_collection_costs, 2 ) ); ?>
+		<?php
+
+		\printf(
+			/* translators: %s: Collection costs amount. */
+			\esc_html__( 'After the aforementioned 14 days, the claim will be handed over for collection and we will claim compensation of costs. In addition to the principal sum mentioned above, you will then owe collection costs. The statutory collection costs involved amount to %s.', 'orbis-credit-cases' ),
+			'€&nbsp;' . \esc_html( number_format_i18n( $total_collection_costs, 2 ) ) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Amount is escaped.
+		);
+
+		?>
 		<br>
-		Wij hopen dat u voor een tijdige betaling zorgt en dat daarmee de incassomaatregelen achterwege
-		kunnen blijven.<br>
 		<br>
-		Met vriendelijke groet,<br>
+		<?php \esc_html_e( 'We trust that you will pay in time, so that collection measures will not be necessary.', 'orbis-credit-cases' ); ?><br>
+		<br>
+		<?php \esc_html_e( 'Kind regards,', 'orbis-credit-cases' ); ?><br>
 		<br>
 		<br>
 		Pronamic

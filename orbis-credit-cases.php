@@ -9,16 +9,16 @@
  *
  * @wordpress-plugin
  * Plugin Name:       Orbis Credit Cases
- * Plugin URI:        https://www.pronamic.eu/plugins/orbis-credit-cases/
- * Description:       Orbis Credit Cases.
+ * Plugin URI:        https://github.com/pronamic/wp-orbis-credit-cases
+ * Description:       Manage credit cases for overdue invoices in Orbis, with statutory interest, collection costs and payment reminders.
  * Version:           1.0.0
  * Requires at least: 3.0
  * Author:            Pronamic
  * Author URI:        https://www.pronamic.eu/
  * Text Domain:       orbis-credit-cases
  * Domain Path:       /languages/
- * License:           GPL
- * GitHub URI:        https://github.com/wp-orbis/wp-orbis-credit-cases
+ * License:           GPL-2.0-or-later
+ * GitHub URI:        https://github.com/pronamic/wp-orbis-credit-cases
  */
 
 /**
@@ -104,7 +104,7 @@ class OrbisCreditCasesPlugin {
 					'not_found'          => __( 'No credit cases found.', 'orbis-credit-cases' ),
 					'not_found_in_trash' => __( 'No credit cases found in Trash.', 'orbis-credit-cases' ),
 				],
-				'description'        => __( 'Description.', 'orbis-credit-cases' ),
+				'description'        => __( 'Credit cases for collecting overdue invoices.', 'orbis-credit-cases' ),
 				'public'             => true,
 				'publicly_queryable' => true,
 				'show_ui'            => true,
@@ -114,7 +114,7 @@ class OrbisCreditCasesPlugin {
 					'slug'       => 'credit-cases',
 					'with_front' => false,
 				],
-				'menu_icon'          => 'dashicons-category',
+				'menu_icon'          => 'dashicons-money-alt',
 				'capability_type'    => 'post',
 				'has_archive'        => true,
 				'show_in_rest'       => true,
